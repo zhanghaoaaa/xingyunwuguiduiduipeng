@@ -1,23 +1,41 @@
-# GitHub Pages — Privacy Policy 部署说明
+# GitHub Pages — Lucky Turtle Match（隐私政策 + app-ads.txt）
 
-## 1. 上传文件
+对齐已验证通过的仓库结构：`nutboltcolorsort`（`index.html` + `privacy-policy.html` + `app-ads.txt` 同目录）。
 
-将本目录中的 `privacy-policy.html` 上传到你的 GitHub 仓库（可单独建仓库，例如 `wuguiprivacy`）。
+## 公开地址
 
-## 2. 启用 GitHub Pages
+| 文件 | URL |
+|------|-----|
+| 首页（跳转隐私政策） | https://zhanghaoaaa.github.io/xingyunwuguiduiduipeng/ |
+| 隐私政策 | https://zhanghaoaaa.github.io/xingyunwuguiduiduipeng/privacy-policy.html |
+| **app-ads.txt（AdMob 验证关键）** | https://zhanghaoaaa.github.io/xingyunwuguiduiduipeng/app-ads.txt |
 
-1. 打开仓库 **Settings → Pages**
-2. **Source** 选择 `Deploy from a branch`
-3. **Branch** 选 `main`，文件夹选 `/ (root)` 或 `/docs`（若 HTML 在 `docs/` 子目录则选 `/docs`）
-4. 保存后等待几分钟，页面地址形如：
-   - 根目录：`https://<用户名>.github.io/<仓库名>/privacy-policy.html`
-   - docs 文件夹：`https://<用户名>.github.io/<仓库名>/privacy-policy.html`（若文件在 docs 根且 Pages 指向 docs）
+`app-ads.txt` 内容：
 
-## 3. 填入 Google Play
+```text
+google.com, pub-6400547057022542, DIRECT, f08c47fec0942fa0
+```
 
-**Play 控制台 → 应用内容 → 隐私政策**，粘贴上述公开 URL。
+## Google Play 商店网站（务必改成项目路径）
 
-## 4. 同步游戏内链接
+**商店设置 → 网站** 请填：
 
-在 Unity 中修改 `Assets/Scripts/Core/WuGuiPrivacyPolicyLinks.cs` 里的 `PrivacyPolicyUrl` 为同一 URL。  
-设置弹窗中的 **Privacy Policy** 按钮会通过 `Application.OpenURL` 打开该链接。
+```text
+https://zhanghaoaaa.github.io/xingyunwuguiduiduipeng
+```
+
+不要只填 `https://zhanghaoaaa.github.io`。  
+螺母项目能通过验证，是因为商店网站对应到带仓库名的路径，AdMob 会抓该路径下的 `app-ads.txt`。
+
+## 部署步骤
+
+1. 本仓库开启 **Settings → Pages**，Source：`main` / `(root)`
+2. `git push` 后等待 1–5 分钟
+3. 浏览器打开上面三个 URL，确认 `app-ads.txt` 为纯文本一行
+4. Play 商店网站改成项目路径并保存
+5. AdMob → 添加商店信息 → **检查是否更新**
+
+## 游戏内链接
+
+Unity：`WuGuiPrivacyPolicyLinks.PrivacyPolicyUrl` 已指向  
+`https://zhanghaoaaa.github.io/xingyunwuguiduiduipeng/privacy-policy.html`
